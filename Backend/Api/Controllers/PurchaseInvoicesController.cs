@@ -15,11 +15,13 @@ public class PurchaseInvoicesController : ControllerBase
 {
     private readonly AppDbContext _context;
     private readonly ILowStockNotificationService _lowStockNotificationService;
+    private readonly IPurchaseInvoiceEmailService _purchaseInvoiceEmailService;
 
-    public PurchaseInvoicesController(AppDbContext context, ILowStockNotificationService lowStockNotificationService)
+    public PurchaseInvoicesController(AppDbContext context, ILowStockNotificationService lowStockNotificationService, IPurchaseInvoiceEmailService purchaseInvoiceEmailService)
     {
         _context = context;
         _lowStockNotificationService = lowStockNotificationService;
+        _purchaseInvoiceEmailService = purchaseInvoiceEmailService;
     }
 
     [HttpGet]
@@ -105,6 +107,9 @@ public class PurchaseInvoicesController : ControllerBase
         await _context.SaveChangesAsync();
         await _lowStockNotificationService.RefreshAlertsForPartsAsync(dto.Items.Select(item => item.PartId));
 
+        // Send invoice email to vendor
+        await _purchaseInvoiceEmailService.SendInvoiceEmailAsync(invoice);
+
         return Ok(new
         {
             invoice.InvoiceId,
@@ -119,5 +124,25 @@ public class PurchaseInvoicesController : ControllerBase
                 item.UnitCost
             })
         });
+    }
+
+    [HttpPost("{id}/resend-email")]
+    public async Task<IActionResult> ResendInvoiceEmail(int id)
+    {
+        var invoice = await _context.PurchaseInvoices
+            .Where(i => i.InvoiceId == id)
+            .Include(i => i.Vendor)
+            .Include(i => i.Items)
+            .ThenInclude(item => item.Part)
+            .FirstOrDefaultAsync();
+
+        if (invoice == null)
+        {
+            return NotFound("Invoice not found.");
+        }
+
+        await _purchaseInvoiceEmailService.SendInvoiceEmailAsync(invoice);
+
+        return Ok(new { message = "Invoice email sent successfully." });
     }
 }

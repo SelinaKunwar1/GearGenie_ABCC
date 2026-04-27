@@ -31,6 +31,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddAuthorization();
 builder.Services.AddScoped<ILowStockNotificationService, LowStockNotificationService>();
 builder.Services.AddScoped<ISalesInvoiceEmailService, SalesInvoiceEmailService>();
+builder.Services.AddScoped<IPurchaseInvoiceEmailService, PurchaseInvoiceEmailService>();
 
 builder.Services.AddCors(options =>
 {
