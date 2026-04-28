@@ -32,6 +32,7 @@ builder.Services.AddAuthorization();
 builder.Services.AddScoped<ILowStockNotificationService, LowStockNotificationService>();
 builder.Services.AddScoped<ISalesInvoiceEmailService, SalesInvoiceEmailService>();
 builder.Services.AddScoped<IPurchaseInvoiceEmailService, PurchaseInvoiceEmailService>();
+builder.Services.AddScoped<ILoyaltyService, LoyaltyService>();
 
 builder.Services.AddCors(options =>
 {

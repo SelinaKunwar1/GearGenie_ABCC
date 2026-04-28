@@ -17,12 +17,14 @@ public class SalesInvoicesController : ControllerBase
     private readonly AppDbContext _context;
     private readonly ILowStockNotificationService _lowStockNotificationService;
     private readonly ISalesInvoiceEmailService _salesInvoiceEmailService;
+    private readonly ILoyaltyService _loyaltyService;
 
-    public SalesInvoicesController(AppDbContext context, ILowStockNotificationService lowStockNotificationService, ISalesInvoiceEmailService salesInvoiceEmailService)
+    public SalesInvoicesController(AppDbContext context, ILowStockNotificationService lowStockNotificationService, ISalesInvoiceEmailService salesInvoiceEmailService, ILoyaltyService loyaltyService)
     {
         _context = context;
         _lowStockNotificationService = lowStockNotificationService;
         _salesInvoiceEmailService = salesInvoiceEmailService;
+        _loyaltyService = loyaltyService;
     }
 
     [HttpGet]
@@ -141,8 +143,10 @@ public class SalesInvoicesController : ControllerBase
         }
 
         var subTotal = dto.Items.Sum(item => item.Quantity * item.UnitPrice);
-        var discount = subTotal > 5000m ? subTotal * 0.10m : 0m;
-        var totalAmount = subTotal - discount;
+        
+        // Calculate discount and points using loyalty service
+        var (discountAmount, pointsEarned) = await _loyaltyService.CalculatePurchaseDiscountAndPointsAsync(dto.CustomerId, subTotal);
+        var totalAmount = subTotal - discountAmount;
 
         var invoice = new SalesInvoice
         {
@@ -168,6 +172,10 @@ public class SalesInvoicesController : ControllerBase
         }
 
         await _context.SaveChangesAsync();
+        
+        // Record loyalty transaction
+        await _loyaltyService.RecordLoyaltyTransactionAsync(dto.CustomerId, invoice.InvoiceId, subTotal, discountAmount);
+        
         await _lowStockNotificationService.RefreshAlertsForPartsAsync(partIds);
         
         // Send invoice email to customer
@@ -180,9 +188,10 @@ public class SalesInvoicesController : ControllerBase
             invoice.StaffId,
             invoice.Date,
             SubTotal = subTotal,
-            DiscountAmount = discount,
+            DiscountAmount = discountAmount,
             invoice.TotalAmount,
             invoice.IsPaid,
+            PointsEarned = pointsEarned,
             Items = invoice.Items.Select(item => new
             {
                 item.SalesInvoiceItemId,

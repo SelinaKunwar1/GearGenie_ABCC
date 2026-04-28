@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VehiclePartsSystem.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+809e7afd10bccc93268c811374a6d6c7af6c4f4c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a8b79184c963f7b2b56749432948de6b23e1c95f")]
 [assembly: System.Reflection.AssemblyProductAttribute("VehiclePartsSystem.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VehiclePartsSystem.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

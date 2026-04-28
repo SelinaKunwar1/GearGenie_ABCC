@@ -15,6 +15,8 @@ public class AppDbContext : DbContext
     public DbSet<LowStockAlert> LowStockAlerts { get; set; }
     public DbSet<SalesInvoice> SalesInvoices { get; set; }
     public DbSet<SalesInvoiceItem> SalesInvoiceItems { get; set; }
+    public DbSet<LoyaltyAccount> LoyaltyAccounts { get; set; }
+    public DbSet<LoyaltyTransaction> LoyaltyTransactions { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -98,5 +100,33 @@ public class AppDbContext : DbContext
             .WithMany()
             .HasForeignKey(item => item.PartId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<LoyaltyAccount>()
+            .HasKey(la => la.LoyaltyAccountId);
+
+        modelBuilder.Entity<LoyaltyAccount>()
+            .HasOne(la => la.Customer)
+            .WithMany()
+            .HasForeignKey(la => la.CustomerId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<LoyaltyAccount>()
+            .HasIndex(la => la.CustomerId)
+            .IsUnique();
+
+        modelBuilder.Entity<LoyaltyTransaction>()
+            .HasKey(lt => lt.LoyaltyTransactionId);
+
+        modelBuilder.Entity<LoyaltyTransaction>()
+            .HasOne(lt => lt.LoyaltyAccount)
+            .WithMany(la => la.Transactions)
+            .HasForeignKey(lt => lt.LoyaltyAccountId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<LoyaltyTransaction>()
+            .HasOne(lt => lt.SalesInvoice)
+            .WithMany()
+            .HasForeignKey(lt => lt.SalesInvoiceId)
+            .OnDelete(DeleteBehavior.SetNull);
     }
 }
