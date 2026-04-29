@@ -21,3 +21,15 @@ C:/Third/ApplicationDevelopment/Code/Backend/Core/obj/Debug/net9.0/ref/VehiclePa
 /Users/selu/Desktop/Code/Backend/Core/obj/Debug/net9.0/refint/VehiclePartsSystem.Core.dll
 /Users/selu/Desktop/Code/Backend/Core/obj/Debug/net9.0/VehiclePartsSystem.Core.pdb
 /Users/selu/Desktop/Code/Backend/Core/obj/Debug/net9.0/ref/VehiclePartsSystem.Core.dll
+C:\Third\ApplicationDevelopment\Code\Code\Backend\Core\bin\Debug\net9.0\VehiclePartsSystem.Core.deps.json
+C:\Third\ApplicationDevelopment\Code\Code\Backend\Core\bin\Debug\net9.0\VehiclePartsSystem.Core.dll
+C:\Third\ApplicationDevelopment\Code\Code\Backend\Core\bin\Debug\net9.0\VehiclePartsSystem.Core.pdb
+C:\Third\ApplicationDevelopment\Code\Code\Backend\Core\obj\Debug\net9.0\VehiclePartsSystem.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Third\ApplicationDevelopment\Code\Code\Backend\Core\obj\Debug\net9.0\VehiclePartsSystem.Core.AssemblyInfoInputs.cache
+C:\Third\ApplicationDevelopment\Code\Code\Backend\Core\obj\Debug\net9.0\VehiclePartsSystem.Core.AssemblyInfo.cs
+C:\Third\ApplicationDevelopment\Code\Code\Backend\Core\obj\Debug\net9.0\VehiclePartsSystem.Core.csproj.CoreCompileInputs.cache
+C:\Third\ApplicationDevelopment\Code\Code\Backend\Core\obj\Debug\net9.0\VehiclePartsSystem.Core.sourcelink.json
+C:\Third\ApplicationDevelopment\Code\Code\Backend\Core\obj\Debug\net9.0\VehiclePartsSystem.Core.dll
+C:\Third\ApplicationDevelopment\Code\Code\Backend\Core\obj\Debug\net9.0\refint\VehiclePartsSystem.Core.dll
+C:\Third\ApplicationDevelopment\Code\Code\Backend\Core\obj\Debug\net9.0\VehiclePartsSystem.Core.pdb
+C:\Third\ApplicationDevelopment\Code\Code\Backend\Core\obj\Debug\net9.0\ref\VehiclePartsSystem.Core.dll
