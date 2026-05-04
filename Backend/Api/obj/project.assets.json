@@ -1228,11 +1228,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/selu/Desktop/Code/Backend/Api/VehiclePartsSystem.Api.csproj",
+      "projectUniqueName": "/Users/selu/Desktop/Code/Code/Backend/Api/VehiclePartsSystem.Api.csproj",
       "projectName": "VehiclePartsSystem.Api",
-      "projectPath": "/Users/selu/Desktop/Code/Backend/Api/VehiclePartsSystem.Api.csproj",
+      "projectPath": "/Users/selu/Desktop/Code/Code/Backend/Api/VehiclePartsSystem.Api.csproj",
       "packagesPath": "/Users/selu/.nuget/packages/",
-      "outputPath": "/Users/selu/Desktop/Code/Backend/Api/obj/",
+      "outputPath": "/Users/selu/Desktop/Code/Code/Backend/Api/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/selu/.nuget/NuGet/NuGet.Config"
@@ -1248,11 +1248,11 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "/Users/selu/Desktop/Code/Backend/Core/VehiclePartsSystem.Core.csproj": {
-              "projectPath": "/Users/selu/Desktop/Code/Backend/Core/VehiclePartsSystem.Core.csproj"
+            "/Users/selu/Desktop/Code/Code/Backend/Core/VehiclePartsSystem.Core.csproj": {
+              "projectPath": "/Users/selu/Desktop/Code/Code/Backend/Core/VehiclePartsSystem.Core.csproj"
             },
-            "/Users/selu/Desktop/Code/Backend/Infrastructure/VehiclePartsSystem.Infrastructure.csproj": {
-              "projectPath": "/Users/selu/Desktop/Code/Backend/Infrastructure/VehiclePartsSystem.Infrastructure.csproj"
+            "/Users/selu/Desktop/Code/Code/Backend/Infrastructure/VehiclePartsSystem.Infrastructure.csproj": {
+              "projectPath": "/Users/selu/Desktop/Code/Code/Backend/Infrastructure/VehiclePartsSystem.Infrastructure.csproj"
             }
           }
         }

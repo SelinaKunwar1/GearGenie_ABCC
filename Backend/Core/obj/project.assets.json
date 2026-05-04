@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/selu/Desktop/Code/Backend/Core/VehiclePartsSystem.Core.csproj",
+      "projectUniqueName": "/Users/selu/Desktop/Code/Code/Backend/Core/VehiclePartsSystem.Core.csproj",
       "projectName": "VehiclePartsSystem.Core",
-      "projectPath": "/Users/selu/Desktop/Code/Backend/Core/VehiclePartsSystem.Core.csproj",
+      "projectPath": "/Users/selu/Desktop/Code/Code/Backend/Core/VehiclePartsSystem.Core.csproj",
       "packagesPath": "/Users/selu/.nuget/packages/",
-      "outputPath": "/Users/selu/Desktop/Code/Backend/Core/obj/",
+      "outputPath": "/Users/selu/Desktop/Code/Code/Backend/Core/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/selu/.nuget/NuGet/NuGet.Config"

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "89z1V8g3B3c=",
+  "dgSpecHash": "HfVXnb6z80M=",
   "success": true,
-  "projectFilePath": "/Users/selu/Desktop/Code/Backend/Core/VehiclePartsSystem.Core.csproj",
+  "projectFilePath": "/Users/selu/Desktop/Code/Code/Backend/Core/VehiclePartsSystem.Core.csproj",
   "expectedPackageFiles": [
     "/Users/selu/.nuget/packages/microsoft.netcore.app.ref/9.0.11/microsoft.netcore.app.ref.9.0.11.nupkg.sha512",
     "/Users/selu/.nuget/packages/microsoft.aspnetcore.app.ref/9.0.11/microsoft.aspnetcore.app.ref.9.0.11.nupkg.sha512"
