@@ -8,4 +8,7 @@ public class User
     public string PasswordHash { get; set; } = string.Empty;
     public string Role { get; set; } = string.Empty; // "Admin", "Staff", "Customer"
     public bool IsActive { get; set; } = true;
+    
+    public string PhoneNumber { get; set; } = string.Empty;
+    public string Address { get; set; } = string.Empty;
 }
