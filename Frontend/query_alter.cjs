@@ -1,0 +1,1 @@
+const { Client } = require('pg'); const client = new Client({user: 'postgres', password: '1234', host: 'localhost', port: 5432, database: 'VehiclePartsSystem'}); client.connect().then(() => client.query('ALTER TABLE \"Vehicles\" ALTER COLUMN \"ImageUrl\" DROP NOT NULL').then(res => { console.dir('altered ImageUrl'); client.end(); }).catch(e => {console.error(e); client.end();}));

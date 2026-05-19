@@ -1,0 +1,1 @@
+const { Client } = require('pg'); const client = new Client({user: 'postgres', password: '1234', host: 'localhost', port: 5432, database: 'VehiclePartsSystem'}); client.connect().then(() => client.query('SELECT * FROM \"Vehicles\"').then(res => { console.log(res.rows); client.end(); }));

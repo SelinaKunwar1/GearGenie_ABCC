@@ -1,0 +1,1 @@
+const { Client } = require('pg'); const client = new Client({user: 'postgres', password: '1234', host: 'localhost', port: 5432, database: 'VehiclePartsSystem'}); client.connect().then(() => client.query('SELECT column_name, data_type, is_nullable FROM information_schema.columns WHERE table_name = \'Vehicles\'').then(res => { console.dir(res.rows); client.end(); }));
