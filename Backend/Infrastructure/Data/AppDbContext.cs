@@ -15,10 +15,24 @@ public class AppDbContext : DbContext
     public DbSet<LowStockAlert> LowStockAlerts { get; set; }
     public DbSet<SalesInvoice> SalesInvoices { get; set; }
     public DbSet<SalesInvoiceItem> SalesInvoiceItems { get; set; }
+    public DbSet<Vehicle> Vehicles { get; set; }
+    public DbSet<Appointment> Appointments { get; set; }
+    public DbSet<CustomerNotification> CustomerNotifications { get; set; }
+    public DbSet<PartRequest> PartRequests { get; set; }
+    public DbSet<Review> Reviews { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<Vehicle>()
+            .HasKey(v => v.VehicleId);
+
+        modelBuilder.Entity<Vehicle>()
+            .HasOne(v => v.User)
+            .WithMany()
+            .HasForeignKey(v => v.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
 
         modelBuilder.Entity<Vendor>()
             .HasKey(v => v.VendorId);
@@ -70,12 +84,13 @@ public class AppDbContext : DbContext
             .OnDelete(DeleteBehavior.Cascade);
 
         modelBuilder.Entity<SalesInvoice>()
-            .HasKey(invoice => invoice.InvoiceId);
+            .ToTable("SalesInvoices")
+            .HasKey(invoice => invoice.SalesInvoiceId);
 
         modelBuilder.Entity<SalesInvoice>()
             .HasOne(invoice => invoice.Customer)
             .WithMany()
-            .HasForeignKey(invoice => invoice.CustomerId)
+            .HasForeignKey(invoice => invoice.CustomerProfileId)
             .OnDelete(DeleteBehavior.Restrict);
 
         modelBuilder.Entity<SalesInvoice>()
@@ -85,12 +100,13 @@ public class AppDbContext : DbContext
             .OnDelete(DeleteBehavior.Restrict);
 
         modelBuilder.Entity<SalesInvoiceItem>()
+            .ToTable("SalesInvoiceItems")
             .HasKey(item => item.SalesInvoiceItemId);
 
         modelBuilder.Entity<SalesInvoiceItem>()
-            .HasOne(item => item.Invoice)
+            .HasOne(item => item.SalesInvoice)
             .WithMany(invoice => invoice.Items)
-            .HasForeignKey(item => item.InvoiceId)
+            .HasForeignKey(item => item.SalesInvoiceId)
             .OnDelete(DeleteBehavior.Cascade);
 
         modelBuilder.Entity<SalesInvoiceItem>()
@@ -98,5 +114,73 @@ public class AppDbContext : DbContext
             .WithMany()
             .HasForeignKey(item => item.PartId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Appointment>()
+            .HasKey(a => a.AppointmentId);
+
+        modelBuilder.Entity<Appointment>()
+            .HasOne(a => a.Customer)
+            .WithMany()
+            .HasForeignKey(a => a.CustomerProfileId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<CustomerNotification>()
+            .HasKey(n => n.Id);
+
+        modelBuilder.Entity<CustomerNotification>()
+            .HasOne(n => n.User)
+            .WithMany()
+            .HasForeignKey(n => n.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<PartRequest>()
+            .ToTable("PartRequests")
+            .HasKey(pr => pr.Id);
+        
+        modelBuilder.Entity<PartRequest>()
+            .Property(pr => pr.Id).HasColumnName("Id");
+        modelBuilder.Entity<PartRequest>()
+            .Property(pr => pr.CustomerId).HasColumnName("CustomerId");
+        modelBuilder.Entity<PartRequest>()
+            .Property(pr => pr.PartName).HasColumnName("PartName");
+        modelBuilder.Entity<PartRequest>()
+            .Property(pr => pr.Description).HasColumnName("Description");
+        modelBuilder.Entity<PartRequest>()
+            .Property(pr => pr.VehicleInfo).HasColumnName("VehicleInfo");
+        modelBuilder.Entity<PartRequest>()
+            .Property(pr => pr.Urgency).HasColumnName("Urgency");
+        modelBuilder.Entity<PartRequest>()
+            .Property(pr => pr.Status).HasColumnName("Status");
+        modelBuilder.Entity<PartRequest>()
+            .Property(pr => pr.CreatedAt).HasColumnName("CreatedAt");
+
+        modelBuilder.Entity<PartRequest>()
+            .HasOne(pr => pr.Customer)
+            .WithMany()
+            .HasForeignKey(pr => pr.CustomerId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Review>()
+            .ToTable("Reviews")
+            .HasKey(r => r.Id);
+
+        modelBuilder.Entity<Review>()
+            .Property(r => r.Id).HasColumnName("Id");
+        modelBuilder.Entity<Review>()
+            .Property(r => r.CustomerId).HasColumnName("CustomerId");
+        modelBuilder.Entity<Review>()
+            .Property(r => r.Rating).HasColumnName("Rating");
+        modelBuilder.Entity<Review>()
+            .Property(r => r.ServiceType).HasColumnName("ServiceType");
+        modelBuilder.Entity<Review>()
+            .Property(r => r.Comment).HasColumnName("Comment");
+        modelBuilder.Entity<Review>()
+            .Property(r => r.CreatedAt).HasColumnName("CreatedAt");
+
+        modelBuilder.Entity<Review>()
+            .HasOne(r => r.Customer)
+            .WithMany()
+            .HasForeignKey(r => r.CustomerId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }
