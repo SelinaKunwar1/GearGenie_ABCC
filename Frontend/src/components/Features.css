@@ -1,0 +1,149 @@
+.features-section {
+  padding: 4rem;
+  font-family: 'Inter', sans-serif;
+  color: #0d112d; /* Dark navy */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4rem;
+  position: relative;
+  background: #f8f9fa;
+  padding: 1rem 4rem;
+}
+
+.header-slant {
+  width: 20px;
+  height: 100%;
+  background: #f8f9fa;
+  position: absolute;
+  top: 0;
+}
+
+.header-slant.left {
+  left: -10px;
+  transform: skewX(-20deg);
+}
+
+.header-slant.right {
+  right: -10px;
+  transform: skewX(-20deg);
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  z-index: 1;
+}
+
+.features-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1000px;
+  margin-bottom: 6rem;
+}
+
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.left-features {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.right-features {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.feature-item h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem 0;
+}
+
+.feature-item p {
+  margin: 0;
+  color: #6c707d;
+  font-weight: 600;
+}
+
+.wheel-img {
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.premium-brands-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.premium-brands-header .subtitle {
+  color: #9ca3af;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.premium-cards {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  width: 100%;
+}
+
+.premium-card {
+  position: relative;
+  width: 280px;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.premium-image {
+  width: 100%;
+  height: 400px;
+  border-radius: 16px;
+  object-fit: cover;
+  display: block;
+}
+
+.premium-brand {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: white;
+  padding: 1rem 2rem;
+  border-top-right-radius: 24px;
+  font-weight: 900;
+  font-size: 1.5rem;
+}
+
+/* Microinteractions */
+.interactive-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.premium-card.interactive-hover:hover {
+   transform: scale(1.05);
+}

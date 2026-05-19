@@ -1,0 +1,446 @@
+/* CustomerDashboard.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.cd-page {
+    font-family: 'Inter', sans-serif;
+    padding: 2rem 2.5rem;
+    background: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Loading */
+.cd-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 60vh;
+    gap: 1rem;
+    color: #64748b;
+}
+.cd-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #e2e8f0;
+    border-top-color: #1e293b;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Header */
+.cd-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.cd-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 0.25rem;
+}
+.cd-subtitle {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin: 0;
+}
+.cd-header-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+.cd-btn-primary {
+    background: #1e293b;
+    color: #fff;
+    border: none;
+    padding: 0.55rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.cd-btn-primary:hover { background: #334155; }
+.cd-btn-ghost {
+    background: #fff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    padding: 0.55rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.cd-btn-ghost:hover { background: #f8fafc; }
+
+/* Vehicle Pills */
+.cd-vehicle-pills {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+.cd-pill {
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: #475569;
+    transition: all 0.2s;
+}
+.cd-pill.active {
+    background: #1e293b;
+    color: #fff;
+    border-color: #1e293b;
+}
+
+/* Cards */
+.cd-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.5rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.cd-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+.cd-card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+.cd-link {
+    font-size: 0.8rem;
+    color: #3b82f6;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+.cd-link:hover { text-decoration: underline; }
+
+/* Active Badge */
+.cd-badge.active {
+    background: #dcfce7;
+    color: #16a34a;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid #bbf7d0;
+}
+
+/* Main Grid */
+.cd-main-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+@media (max-width: 900px) {
+    .cd-main-grid { grid-template-columns: 1fr; }
+}
+
+/* Vehicle Card */
+.cd-vehicle-card {}
+.cd-vehicle-img-wrap {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 180px;
+    background: #f1f5f9;
+    margin-bottom: 1.5rem;
+    border: 1px solid #e2e8f0;
+}
+.cd-vehicle-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.cd-vehicle-img-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #94a3b8;
+    font-size: 3rem;
+    gap: 0.25rem;
+}
+.cd-vehicle-img-placeholder p {
+    font-size: 0.8rem;
+    margin: 0;
+}
+.cd-mileage-badge {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    letter-spacing: 0.05em;
+}
+.cd-vehicle-specs {}
+.cd-spec-row {
+    display: flex;
+    gap: 2rem;
+}
+.cd-spec-label {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.2rem;
+}
+.cd-spec-value {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+.cd-no-vehicle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem;
+    color: #64748b;
+    text-align: center;
+    font-size: 3rem;
+    gap: 0.5rem;
+}
+.cd-no-vehicle p { margin: 0; font-size: 0.95rem; }
+
+/* Right Column */
+.cd-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* AI Health */
+.cd-alert {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+.cd-alert.danger {
+    background: #fff5f5;
+    border: 1px solid #fecaca;
+}
+.cd-alert-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+.cd-alert-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #991b1b;
+    margin-bottom: 0.2rem;
+}
+.cd-alert-desc {
+    font-size: 0.78rem;
+    color: #b91c1c;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+}
+.cd-health-item { margin-bottom: 1rem; }
+.cd-health-item:last-child { margin-bottom: 0; }
+.cd-health-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #374151;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+}
+.cd-health-pct {
+    font-weight: 700;
+    color: #0f172a;
+}
+.cd-progress-bar-wrap {
+    height: 8px;
+    background: #f1f5f9;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 0.25rem;
+}
+.cd-progress-bar {
+    height: 100%;
+    border-radius: 999px;
+    background: #22c55e;
+    transition: width 0.6s ease;
+}
+.cd-progress-bar.danger { background: #ef4444; }
+.cd-progress-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-align: right;
+}
+.cd-progress-label.danger { color: #ef4444; }
+.cd-health-hint {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    margin-top: 0.1rem;
+}
+.cd-empty-msg {
+    color: #94a3b8;
+    font-size: 0.875rem;
+    text-align: center;
+    padding: 1.5rem 0;
+}
+
+/* Appointments */
+.cd-appointment-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+    color: #64748b;
+    font-size: 0.875rem;
+    gap: 0.25rem;
+    text-align: center;
+}
+.cd-appointment-empty p { margin: 0; }
+
+/* History Table */
+.cd-history-card {}
+.cd-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+}
+.cd-table th {
+    text-align: left;
+    padding: 0.6rem 0.8rem;
+    color: #94a3b8;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #f1f5f9;
+}
+.cd-table td {
+    padding: 0.8rem 0.8rem;
+    color: #374151;
+    border-bottom: 1px solid #f8fafc;
+    vertical-align: middle;
+}
+.cd-table tr:last-child td { border-bottom: none; }
+.cd-table tr:hover td { background: #f8fafc; }
+.cd-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+.cd-status-pill.paid,
+.cd-status-pill.confirmed {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+.cd-status-pill.unpaid {
+    background: #fef3c7;
+    color: #d97706;
+    border: 1px solid #fde68a;
+}
+.cd-status-pill.upcoming,
+.cd-status-pill.scheduled {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border: 1px solid #93c5fd;
+}
+.cd-status-pill.pending {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+.cd-status-pill.cancelled,
+.cd-status-pill.rejected {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+}
+.cd-status-pill.completed {
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #86efac;
+}
+
+/* Modal styles for booking */
+.cd-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.cd-modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Footer stat cards */
+.cd-footer-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+@media (max-width: 700px) {
+    .cd-footer-cards { grid-template-columns: 1fr; }
+}
+.cd-stat-card {
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    border: 1px solid #e2e8f0;
+}
+.cd-stat-card.green { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-color: #bbf7d0; }
+.cd-stat-card.red   { background: linear-gradient(135deg, #fff5f5, #fee2e2); border-color: #fecaca; }
+.cd-stat-card.blue  { background: linear-gradient(135deg, #eff6ff, #dbeafe); border-color: #bfdbfe; }
+
+.cd-stat-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    margin-bottom: 0.4rem;
+}
+.cd-stat-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 0.3rem;
+}
+.cd-stat-hint {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    line-height: 1.4;
+}
