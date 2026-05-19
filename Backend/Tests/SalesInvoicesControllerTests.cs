@@ -106,9 +106,10 @@ public class SalesInvoicesControllerTests
             .Include(invoice => invoice.Items)
             .SingleAsync();
 
-        Assert.Equal(customer.Id, savedInvoice.CustomerId);
+        Assert.Equal(customer.Id, savedInvoice.CustomerProfileId);
         Assert.Equal(staff.Id, savedInvoice.StaffId);
-        Assert.Equal(5400m, savedInvoice.TotalAmount);
+        Assert.Equal(5400m, savedInvoice.FinalAmount);
+        Assert.Equal("Paid", savedInvoice.PaymentStatus);
         Assert.Single(savedInvoice.Items);
 
         var item = savedInvoice.Items.Single();
