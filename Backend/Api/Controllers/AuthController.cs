@@ -16,15 +16,17 @@ public class AuthController : ControllerBase
 {
     private readonly AppDbContext _context;
     private readonly IConfiguration _configuration;
+    private readonly IWebHostEnvironment _env;
 
-    public AuthController(AppDbContext context, IConfiguration configuration)
+    public AuthController(AppDbContext context, IConfiguration configuration, IWebHostEnvironment env)
     {
         _context = context;
         _configuration = configuration;
+        _env = env;
     }
 
     [HttpPost("register")]
-    public IActionResult Register([FromBody] RegisterDto request)
+    public async Task<IActionResult> Register([FromForm] RegisterDto request)
     {
         if (_context.Users.Any(u => u.Email == request.Email))
         {
@@ -36,11 +38,49 @@ public class AuthController : ControllerBase
             Name = request.Name,
             Email = request.Email,
             PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password),
-            Role = "Customer"
+            Role = "Customer",
+            PhoneNumber = request.PhoneNumber ?? string.Empty,
+            Address = request.Address ?? string.Empty
         };
 
         _context.Users.Add(user);
-        _context.SaveChanges();
+        await _context.SaveChangesAsync();
+
+        if (!string.IsNullOrEmpty(request.VehicleMake) || request.VehiclePhoto != null)
+        {
+            string? imageUrl = null;
+            if (request.VehiclePhoto != null && request.VehiclePhoto.Length > 0)
+            {
+                var uploadsFolder = Path.Combine(_env.WebRootPath ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot"), "uploads", "vehicles");
+                Directory.CreateDirectory(uploadsFolder);
+
+                var uniqueFileName = Guid.NewGuid().ToString() + "_" + request.VehiclePhoto.FileName;
+                var filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+                using (var fileStream = new FileStream(filePath, FileMode.Create))
+                {
+                    await request.VehiclePhoto.CopyToAsync(fileStream);
+                }
+
+                imageUrl = $"/uploads/vehicles/{uniqueFileName}";
+            }
+
+            var vehicle = new Vehicle
+            {
+                CustomerProfileId = user.Id,
+                UserId = user.Id,
+                Make = request.VehicleMake ?? string.Empty,
+                Model = request.VehicleModel ?? string.Empty,
+                Year = request.VehicleYear,
+                VIN = request.VehicleVin ?? string.Empty,
+                LicensePlate = request.VehicleLicensePlate ?? string.Empty,
+                Mileage = request.VehicleMileage,
+                ImageUrl = imageUrl
+            };
+
+            _context.Vehicles.Add(vehicle);
+            await _context.SaveChangesAsync();
+        }
 
         return Ok(new { message = "User registered successfully." });
     }

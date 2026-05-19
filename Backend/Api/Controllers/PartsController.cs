@@ -10,7 +10,7 @@ namespace VehiclePartsSystem.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-[Authorize(Roles = "Admin")]
+[Authorize(Roles = "Admin,Staff")]
 public class PartsController : ControllerBase
 {
     private readonly AppDbContext _context;
@@ -46,6 +46,7 @@ public class PartsController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Create([FromBody] CreatePartDto dto)
     {
         var vendorExists = await _context.Vendors.AnyAsync(v => v.VendorId == dto.VendorId);
@@ -72,6 +73,7 @@ public class PartsController : ControllerBase
     }
 
     [HttpPut("{id:int}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Update(int id, [FromBody] UpdatePartDto dto)
     {
         var part = await _context.Parts.FirstOrDefaultAsync(p => p.PartId == id);
@@ -100,6 +102,7 @@ public class PartsController : ControllerBase
     }
 
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id)
     {
         var part = await _context.Parts.FirstOrDefaultAsync(p => p.PartId == id);

@@ -108,6 +108,16 @@ public class StaffController : ControllerBase
             return NotFound("Staff not found.");
         }
 
+        // Check if staff has associated sales invoices
+        var hasInvoices = await _context.SalesInvoices.AnyAsync(si => si.StaffId == id);
+        if (hasInvoices)
+        {
+            // Cannot hard-delete due to FK constraints — deactivate instead
+            user.IsActive = false;
+            await _context.SaveChangesAsync();
+            return Ok(new { message = "Staff has existing sales records and was deactivated instead of deleted." });
+        }
+
         _context.Users.Remove(user);
         await _context.SaveChangesAsync();
         return Ok(new { message = "Staff deleted." });
